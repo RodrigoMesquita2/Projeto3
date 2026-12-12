@@ -1,69 +1,59 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mudar Cores da Página</title>
-    <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            text-align: center;
-            padding-top: 80px;
-            background-color: #f4f4f9;
-            color: #333333;
-            transition: background-color 0.4s, color 0.4s;
-        }
-        button {
-            padding: 12px 24px;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-            border: none;
-            border-radius: 8px;
-            background-color: #111111;
-            color: #ffffff;
-            margin-top: 20px;
-        }
-        button:hover {
-            opacity: 0.8;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projeto 3 - DOM e Eventos Básicos</title>
+
+  <!-- CSS externo: aqui só ligamos o ficheiro de estilos -->
+  <link rel="stylesheet" href="style.css">
 </head>
-<body id="corpo-pagina">
 
-    <h1 id="titulo-principal">Bem-vindo à Minha Página</h1>
-    <button onclick="mudarTema()">Mudar Cor e Título</button>
+<body id="pagina">
 
-    <script>
-        // Lista de opções (cor de fundo, cor do texto e novo título)
-        const temas = [
-            { fundo: "#1e272e", texto: "#ffffff", titulo: "Modo Escuro" },
-            { fundo: "#0984e3", texto: "#ffffff", titulo: "Tema Azul" },
-            { fundo: "#00b894", texto: "#ffffff", titulo: "Tema Verde" },
-            { fundo: "#6c5ce7", texto: "#ffffff", titulo: "Tema Roxo" },
-            { fundo: "#ffeaa7", texto: "#2d3436", titulo: "Tema Amarelo" },
-            { fundo: "#f4f4f9", texto: "#333333", titulo: "Bem-vindo à Minha Página" }
-        ];
+  <!-- Cada elemento que queremos controlar com JavaScript tem um "id" único.
+       É esse id que usamos em document.getElementById("...") -->
+  <h1 id="titulo">Eu ensino JavaScript: DOM e Eventos</h1>
+  <p id="texto">Clica nos botões para veres o JavaScript a mudar esta página.</p>
 
-        let indiceAtual = 0;
+  <!-- ============ DEMO 1: o mini-desafio (cor de fundo + título) ============ -->
+  <section class="caixa">
+    <h2>1. Mudar a cor de fundo e o título</h2>
 
-        function mudarTema() {
-            // 1. Selecionar os elementos HTML pelo ID
-            const corpo = document.getElementById("corpo-pagina");
-            const titulo = document.getElementById("titulo-principal");
+    <!-- onclick="..." é o EVENTO: quando o utilizador clica, a função é chamada -->
+    <button onclick="mudarCorETitulo()">Mudar cor e título</button>
+    <button onclick="repor()">Repor tudo</button>
+  </section>
 
-            // 2. Escolher o tema atual da lista
-            const temaEscolhido = temas[indiceAtual];
+  <!-- ============ DEMO 2: alterar texto com .textContent ============ -->
+  <section class="caixa">
+    <h2>2. Alterar texto com .textContent</h2>
 
-            // 3. Alterar o texto do título e os estilos CSS
-            titulo.textContent = temaEscolhido.titulo;
-            corpo.style.backgroundColor = temaEscolhido.fundo;
-            corpo.style.color = temaEscolhido.texto;
+    <input type="text" id="campoNome" placeholder="Escreve o teu nome">
+    <button onclick="cumprimentar()">Cumprimentar</button>
 
-            // 4. Avançar para a próxima cor (e voltar ao início quando chegar ao fim)
-            indiceAtual = (indiceAtual + 1) % temas.length;
-        }
-    </script>
+    <p id="mensagem">(a mensagem vai aparecer aqui)</p>
+  </section>
 
+  <!-- ============ DEMO 3: alterar estilos com .style ============ -->
+  <section class="caixa">
+    <h2>3. Alterar estilos com .style</h2>
+
+    <button onclick="aumentarLetra()">Aumentar letra</button>
+    <button onclick="mudarCorTexto()">Cor do texto</button>
+
+    <p id="frase">Esta frase vai mudar de tamanho e de cor.</p>
+  </section>
+
+  <!-- ============ DEMO 4: contador (evento + variável) ============ -->
+  <section class="caixa">
+    <h2>4. Contador de cliques</h2>
+
+    <button id="botaoContador">Clica aqui</button>
+    <p>Cliques: <span id="contador">0</span></p>
+  </section>
+
+  <!-- O script vem no FIM do body para o HTML já existir quando o JS corre -->
+  <script src="script.js"></script>
 </body>
 </html>
