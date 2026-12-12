@@ -13,20 +13,6 @@ h1 {
   color: #1a3d7c;
 }
 
-/* ===== Caixas de cada demonstração ===== */
-.caixa {
-  background: #ffffff;
-  border: 1px solid #d5dbe8;
-  border-radius: 10px;
-  padding: 16px;
-  margin-top: 16px;
-}
-
-.caixa h2 {
-  margin-top: 0;
-  font-size: 1.1rem;
-}
-
 /* ===== Botões e campo de texto ===== */
 button {
   background: #1a3d7c;
@@ -41,11 +27,4 @@ button {
 
 button:hover {
   background: #2a5bbf;
-}
-
-input {
-  padding: 8px;
-  font-size: 1rem;
-  border: 1px solid #aab4cc;
-  border-radius: 6px;
 }
