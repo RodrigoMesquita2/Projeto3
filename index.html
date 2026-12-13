@@ -14,10 +14,15 @@
   <!-- Cada elemento que queremos controlar com JavaScript tem um "id" único.
        É esse id que usamos em document.getElementById("...") -->
   <h1 id="titulo">Eu ensino JavaScript: DOM e Eventos</h1>
-  <p>Clica no botão para veres o JavaScript a mudar a cor de fundo e o título.</p>
+  <p>Clica num botão para veres o JavaScript a mudar a cor de fundo e o título.</p>
 
   <!-- onclick="..." é o EVENTO: quando o utilizador clica, a função é chamada -->
-  <button onclick="mudarCorETitulo()">Mudar cor e título</button>
+  <!-- Cada botão chama a mesma função com uma cor e um nome diferentes -->
+  <button onclick="mudarCor('lightblue', 'azul')">Azul</button>
+  <button onclick="mudarCor('pink', 'rosa')">Rosa</button>
+  <button onclick="mudarCor('lightgreen', 'verde')">Verde</button>
+  <button onclick="mudarCor('khaki', 'amarelo')">Amarelo</button>
+  <button onclick="mudarCor('orange', 'laranja')">Laranja</button>
   <button onclick="repor()">Repor</button>
 
   <!-- O script vem no FIM do body para o HTML já existir quando o JS corre -->

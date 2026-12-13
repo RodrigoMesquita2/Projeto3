@@ -6,17 +6,18 @@
    navegador cria a partir do HTML. O JavaScript lê e altera essa árvore.
    ===================================================================== */
 
-// Esta função é chamada pelo onclick do primeiro botão (ver index.html)
-function mudarCorETitulo() {
+// Esta função é chamada pelo onclick de cada botão de cor (ver index.html).
+// Recebe a cor (para o fundo) e o nome da cor (para escrever no título).
+function mudarCor(cor, nome) {
   // 1) SELECIONAR os elementos pelo seu id
   const pagina = document.getElementById("pagina");
   const titulo = document.getElementById("titulo");
 
   // 2) ALTERAR o estilo CSS do fundo com .style
-  pagina.style.backgroundColor = "lightblue";
+  pagina.style.backgroundColor = cor;
 
   // 3) ALTERAR o texto do título com .textContent
-  titulo.textContent = "Mudaste a cor e o título!";
+  titulo.textContent = "Mudaste a cor para " + nome + "!";
 }
 
 // Esta função é chamada pelo onclick do botão "Repor"
