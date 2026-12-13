@@ -20,7 +20,7 @@ function mudarCor(cor, nome) {
   titulo.textContent = "Mudaste a cor para " + nome + "!";
 }
 
-// Esta função é chamada pelo onclick do botão "Repor"
+// Esta função é chamada pelo onclick do botão "Repor" e volta ao início.
 function repor() {
   document.getElementById("pagina").style.backgroundColor = "#f4f6fb";
   document.getElementById("titulo").textContent =
